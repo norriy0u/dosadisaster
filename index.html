@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dosa or Disaster?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Pattern -->
+  <div class="banana-leaf-bg"></div>
+
+  <!-- Audio Toggle -->
+  <button id="muteBtn" class="mute-btn">🎵</button>
+
+  <main class="app-container">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="screen active">
+      <h1 class="title-huge">DOSA OR DISASTER? 🍽️</h1>
+      <p class="tagline">Can these ingredients make a dosa?<br>You decide, then AI judges.</p>
+      
+      <div class="leaderboard-preview">
+        <h3>Top Chefs</h3>
+        <ul id="leaderboardList"></ul>
+      </div>
+
+      <button id="startBtn" class="btn-primary">START COOKING</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="screen">
+      
+      <!-- HUD -->
+      <header class="hud">
+        <div class="score-badge">
+          🏆 You: <span id="userScore">0</span> | AI: <span id="aiScore">0</span>
+        </div>
+        <div class="lives-container" id="livesDisplay">
+          🥞 🥞 🥞
+        </div>
+      </header>
+
+      <!-- Round Progress -->
+      <div class="round-progress">
+        <div class="round-fill" id="roundBar"></div>
+      </div>
+      <div class="commentary" id="commentaryText">The chef is watching...</div>
+
+      <!-- Main Game Area -->
+      <div class="game-area">
+        
+        <!-- Timer Bar -->
+        <div class="timer-container">
+          <div class="timer-bar" id="timerBar"></div>
+        </div>
+
+        <h2 class="question-text">Can these make a dosa?</h2>
+        
+        <div class="ingredients-grid" id="ingredientsGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="action-buttons" id="actionButtons">
+          <button id="btnYes" class="btn-yes">YES</button>
+          <button id="btnNo" class="btn-no">NO</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VERDICT POPUP -->
+    <div id="verdictModal" class="modal-overlay hidden">
+      <div class="verdict-card" id="verdictCard">
+        <div class="chef-emoji">👨‍🍳</div>
+        <h2 id="verdictTitle" class="verdict-title">The Verdict</h2>
+        <div class="speech-bubble">
+          <p id="verdictExplanation">Explanation goes here...</p>
+        </div>
+        <p id="verdictAlternative" class="verdict-alt hidden"></p>
+        <button id="nextRoundBtn" class="btn-primary mt-2">Next Round</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen">
+      <div class="spinning-dosa">🥞</div>
+      <h2 class="title-huge">SERVICE OVER!</h2>
+      <div class="final-stats">
+        <p>Final Score: <span id="finalScoreVal">0</span>/10</p>
+        <h3 id="finalRatingTitle" class="rating-title">Kitchen Jugaad</h3>
+      </div>
+      
+      <div id="nameInputBox" class="name-entry hidden">
+        <p>New High Score!</p>
+        <input type="text" id="playerName" placeholder="Enter your name" maxlength="15">
+        <button id="saveScoreBtn" class="btn-primary">Save Score</button>
+      </div>
+
+      <div class="game-over-actions">
+        <button id="playAgainBtn" class="btn-primary">Play Again</button>
+        <button id="shareBtn" class="btn-secondary">Share Score</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Confetti Container -->
+  <div id="confettiContainer" class="confetti-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
